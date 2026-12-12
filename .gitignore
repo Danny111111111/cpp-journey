@@ -1,0 +1,11 @@
+# 编译产物（不提交二进制）
+hello/first
+hello/main
+*.o
+*.out
+
+# macOS
+.DS_Store
+
+# 编辑器
+.vscode/
