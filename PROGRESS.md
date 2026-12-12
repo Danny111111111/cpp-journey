@@ -9,8 +9,8 @@
 |---|---|---|---|---|
 | 0 | 12.09 周三 | 【提前量】环境自检 + Hello World + 编译四阶段 | [x] | `hello/` 跑通，clang++ 17 |
 | 准备 | 12.10 周四 | 生成 env-check.txt、手敲 Hello World、**故意写错 3 次看报错** | [x] | 12.09 提前完成；笔记 ③ 待补 |
-| 准备 | 12.11 周五 | 终端基础 pwd/ls/cd/mkdir/cp/mv/rm、路径、重定向、管道 | [ ] | 自己写 build.sh（12.12 补） |
-| 准备 | 12.12 周六 | Git 基础、建 cpp-journey 仓库、写 README | [ ] | 第一个 commit（12.12 做） |
+| 准备 | 12.11 周五 | 终端基础 pwd/ls/cd/mkdir/cp/mv/rm、路径、重定向、管道 | [x] | 12.12 补做；build.sh 可用，修了 2 个 bug |
+| 准备 | 12.12 周六 | Git 基础、建 cpp-journey 仓库、写 README | [x] | 2 个 commit，已推送 GitHub |
 | 准备 | 12.13 周日 | learncpp 1.1–1.3、排每天 2h 时间块 | [ ] | 笔记 + 时间表 |
 | 1 | 12.14 周一 | 变量与基本类型、cout/cin、命名规范 | [ ] | 输入两数算和差积平均 |
 | 1 | 12.15 周二 | 运算符、类型转换 | [ ] | 温度转换、BMI 计算器 |
@@ -50,3 +50,17 @@
 - 做了什么：环境自检，发现 clang/git/brew/VS Code 都已就绪，只缺 2 个插件；跑通 Hello World 并拆解了编译四阶段。随后装好 C/C++ + CodeLLDB，`code` 已进 PATH。
 - 卡在哪：无。
 - 明天：12.10 任务卡——生成环境清单、手敲 Hello World、学会读报错。
+
+### 12.12 周六（补课日：补 12.10 / 12.11 / 12.12 三天）
+
+- 做了什么：补齐笔记 ③；终端基础全套练习；写 `build.sh` 并修掉 2 个 bug（多余的 `bash` 行、`"SRC"` 漏 `$`）；`git init` → `.gitignore` → README → 2 个 commit → 推送 GitHub。
+- 卡在哪：
+  1. `build.sh` 两个 bug 叠加，且被"旧二进制"假通过骗了一次（时间戳 Dec 9 才是铁证）。
+  2. `.gitignore` 用 `>>` 追加时，因为文件末尾没有换行符，粘成了 `.vscode/*.dSYM/`，导致 dSYM 目录被 `git add` 进去。
+  3. `git init` 默认分支是 `master`，已改为 `main`。
+- 学到的：
+  - 「能跑」不等于「对」，验证要看**产物时间戳**。
+  - 不用眼睛检查 `.gitignore`，用 `git check-ignore -v`。
+  - 文本文件末尾要留换行，否则 `>>` 会粘行。
+  - `-g` 在 macOS 会生成 `.dSYM` 调试目录，必须加入忽略。
+- 明天：12.13 周日 —— learncpp 1.1–1.3 + 笔记 + 定每天固定时间块。
