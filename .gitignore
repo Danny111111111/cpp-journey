@@ -9,3 +9,4 @@ hello/main
 
 # 编辑器
 .vscode/
+*.dSYM/

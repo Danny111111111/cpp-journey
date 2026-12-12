@@ -1,0 +1,22 @@
+# 环境清单
+
+Wed Dec  9 15:08:34 CST 2026
+
+ProductName:		macOS
+ProductVersion:		15.5
+BuildVersion:		24F74
+arm64
+
+Apple clang version 17.0.0 (clang-1700.0.13.3)
+Target: arm64-apple-darwin24.5.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+
+git version 2.48.1
+
+1.145.3
+dcd3ad6e368fbe19d03f37054a40dbaf40d676f4
+arm64
+
+ms-vscode.cpptools
+vadimcn.vscode-lldb
