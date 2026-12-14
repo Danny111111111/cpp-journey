@@ -1,133 +1,131 @@
-# 今天要做的事 · 12/14 周一（补 12/13 + 12/14）
+# 今天要做的事 · 12/15 周二（第 1 周 · 第 2 天）
 
-**预计**：2.5 小时（16:00 开始 → 18:30 结束）
-
-| 块 | 内容 | 时间 |
-|---|---|---|
-| A | 12/13：learncpp 1.1–1.3 + 笔记 | 60 min |
-| B | 12/14：变量、类型、cout/cin、命名规范 + 写程序 | 60 min |
-| C | 提交推送 | 10 min |
+**主题**：运算符与类型转换
+**时间**：14:00–16:30
+**状态**：☐ 未完成
 
 ---
 
-# 块 A · 读 learncpp（60 分钟）
+## 今天的两条主线
 
-## 读哪几节（直达链接，不用自己找）
+1. **运算符**：算术、比较、逻辑、赋值
+2. **类型转换**：把昨天那个坑彻底挖穿
 
-| 节 | 标题 | 主题 | 链接 |
-|---|---|---|---|
-| 1.1 | Statements and the structure of a program | 语句与程序结构 | https://www.learncpp.com/cpp-tutorial/statements-and-the-structure-of-a-program/ |
-| 1.2 | Comments | 注释 | https://www.learncpp.com/cpp-tutorial/comments/ |
-| 1.3 | Introduction to objects and variables | 对象与变量入门 | https://www.learncpp.com/cpp-tutorial/introduction-to-objects-and-variables/ |
+产出：**两个小工具**
+- `hello/temperature.cpp` —— 摄氏转华氏
+- `hello/bmi.cpp` —— BMI 计算器
 
-块 B 还要用到：
+---
+
+## Step 0 · 复习昨天（30 分钟）
+
+**先合上代码，凭记忆回答下面三题，再去看 `avg.cpp` 对答案：**
+
+1. `double avg = (a + b) / 2;` 输入 3 和 2，结果是？为什么？
+2. `static_cast<double>(a * b)` 能不能防止 `a * b` 溢出？为什么？
+3. `int a;` 和 `int a = 0;` 的区别，为什么推荐后者？
+
+答完打开 `hello/avg.cpp` 核对。
+
+---
+
+## Step 1 · 读 learncpp（40 分钟）
 
 | 节 | 标题 | 链接 |
 |---|---|---|
-| 1.4 | Variable assignment and initialization | https://www.learncpp.com/cpp-tutorial/variable-assignment-and-initialization/ |
-| 1.5 | Introduction to iostream: cout, cin, and endl | https://www.learncpp.com/cpp-tutorial/introduction-to-iostream-cout-cin-and-endl/ |
+| 1.6 | Uninitialized variables and undefined behavior | https://www.learncpp.com/cpp-tutorial/uninitialized-variables-and-undefined-behavior/ |
+| 1.7 | Keywords and naming identifiers | https://www.learncpp.com/cpp-tutorial/keywords-and-naming-identifiers/ |
+| 1.8 | Whitespace and formatting | https://www.learncpp.com/cpp-tutorial/whitespace-and-basic-formatting/ |
+| 2.1 | Introduction to fundamental data types | https://www.learncpp.com/cpp-tutorial/introduction-to-fundamental-data-types/ |
+| 2.5 | Introduction to `std::string` | https://www.learncpp.com/cpp-tutorial/introduction-to-stdstring/ |
+| 6.1 | Operators | https://www.learncpp.com/cpp-tutorial/operators/ |
+| 6.2 | Arithmetic operators | https://www.learncpp.com/cpp-tutorial/arithmetic-operators/ |
 
-> 「编译过程」那部分在**第 0 章**（0.8–0.9）。你第 0 天已经实操过 `-E/-S/-c` 了，快速扫一眼确认概念对得上即可，别重读。
+> 不用全精读。**6.1–6.2 是今天的主角**，其他快速扫。
 
-## 读完必须能答这 3 题（答不出就回去重读）
-
-1. 一个 C++ 程序从源码到能运行的文件，经过哪几个阶段？每个阶段的输入输出是什么？
-2. `//` 和 `/* */` 有什么区别？什么场景该用哪个、什么场景不该用？
-3. `#include` 是在哪个阶段被处理的？为什么它和"函数"不一样？
-
-## 写笔记 `notes/day02-learncpp-1.md`
-
-```markdown
-# learncpp 1.1–1.3
-
-日期：2026-12-14
-
-## 程序结构
-## 注释
-## 编译过程（对照第 0 天的实操）
-## 我还没搞懂的
-
-```
-
-最后那栏**不许空**。空着说明你没在思考。
+**读的时候要能回答**：
+- `%` 取模是干什么的？`7 % 3` 是多少？
+- `+` 用在 `std::string` 上是什么效果？
+- `=` 和 `==` 区别在哪？为什么这是新手第一号错误？
 
 ---
 
-# 块 B · 变量与输入输出（60 分钟）
+## Step 2 · 温度转换（20 分钟）
 
-## B1 · 概念（20 分钟，读 learncpp 1.3–1.5 对应部分）
+新建 `hello/temperature.cpp`：
 
-| 类型 | 用途 | 例子 |
-|---|---|---|
-| `int` | 整数 | `int age = 20;` |
-| `double` | 小数 | `double pi = 3.14;` |
-| `char` | 单个字符 | `char grade = 'A';` |
-| `bool` | 真/假 | `bool ok = true;` |
-| `std::string` | 字符串 | `std::string name = "Wei";` |
+1. 提示输入摄氏温度（**这一定是小数**）
+2. 转换成华氏：`F = C * 9 / 5 + 32`
+3. 输出结果，保留 1 位小数
 
-**输入输出**：
-- `std::cout << x;` 输出（`<<` 箭头指向 cout，像"往屏幕里塞"）
-- `std::cin >> x;` 输入（`>>` 箭头指向变量，像"从键盘里取"）
+**要求**：输入 `100` 输出 `212`；输入 `37` 输出 `98.6`。
 
-**命名规范**（现在就养成）：
-- 变量名用 `lowerCamelCase`：`userAge`、`totalScore`
-- 常量用 `const` + 大写或 `k` 前缀：`const int kMaxTries = 3;`
-- 名字要有意义：`x1`、`a`、`temp` 都是坏名字
-- 不要用单个字母，除非是循环计数器 `i`、`j`
+### 这题的陷阱
 
-## B2 · 写程序（40 分钟，今天的核心）
-
-新建 `hello/avg.cpp`，要求：
-
-1. 提示用户输入**两个整数**
-2. 输出它们的**和、差、积、平均值**
-3. 用 `./build.sh avg` 编译运行
-
-### 关键：故意先写错版本
-
-**第一版用 `int` 存平均值**，然后输入 `3` 和 `2`。
-
-你会看到平均值输出 **2** 而不是 2.5。**先别看下面，自己想想为什么。**
-
-想通了再改第二版：把平均值相关的变量改成 `double`。
-
-### 预期行为
+先故意用 `int` 写一版，输入 `37`：
 
 ```
-请输入两个整数: 3 2
-和 = 5
-差 = 1
-积 = 6
-平均 = 2.5
+华氏 = 98
 ```
 
-### 如果你卡住了，只看这一条提示
+应该是 98.6。**这是昨天那条规则的复现**——你要能说出为什么。
 
-`int / int` 的结果**还是 `int`**，小数部分被直接扔掉，不是四舍五入。这不是 bug，是 C++ 的规则（整数除法）。你需要至少一边是 `double` 才能得到小数。
+写对之后，`37 → 98.6` 才算过。
+
+> 保留小数的写法（1.5 没讲，抄这个）：
+
+> ```cpp
+> #include <iomanip>
+> std::cout << std::fixed << std::setprecision(1) << f << std::endl;
+> ```
 
 ---
 
-# 块 C · 提交（10 分钟）
+## Step 3 · BMI 计算器（40 分钟）
+
+新建 `hello/bmi.cpp`：
+
+1. 输入身高（米，如 `1.75`）和体重（公斤，如 `70`）
+2. 计算 `BMI = 体重 / (身高 * 身高)`
+3. 输出 BMI，保留 2 位小数
+4. **额外要求**：用 `&&` / `||` 判断并打印分类
+
+| BMI 范围 | 分类 |
+|---|---|
+| < 18.5 | 偏瘦 |
+| 18.5 – 23.9 | 正常 |
+| ≥ 24 | 偏胖 |
+
+输入 `70` 和 `1.75` → `BMI = 22.86`，分类「正常」。
+
+### 这题考三件事
+
+1. **类型**：身高体重必须 `double`，一个 `int` 就全毁
+2. **优先级**：`身高 * 身高` 必须先算，括号别省
+3. **浮点比较**：`bmi >= 18.5 && bmi < 24` —— 想想为什么不能写 `bmi == 18.5`
+
+---
+
+## Step 4 · 笔记 + 提交（20 分钟）
+
+`notes/day03-operators.md`，写：
+- 算术运算符各是干什么的，`/` 和 `%` 的区别
+- `=` vs `==`
+- 今天两题里你踩的坑
+
+另外：**昨天的笔记第四栏「我还没搞懂的」还没写**，今天一起补上。
 
 ```bash
 git add .
-git status          # 确认没有二进制
-git commit -m "feat: 添加变量与输入输出练习 avg.cpp；docs: learncpp 1.1-1.3 笔记"
+git status
+git commit -m "feat: 添加温度转换与 BMI 计算器；docs: 运算符笔记"
 git push
 ```
 
 ---
 
-# 交付
+## 昨天的核心结论（今天会反复用到）
 
-1. `notes/day02-learncpp-1.md`（含「我还没搞懂的」）
-2. `hello/avg.cpp` 能跑，且**平均值是 2.5 不是 2**
-3. 三个 commit 推上去
+> **决定运算结果的是运算当时两边变量的类型，不是接收结果的变量类型。**
 
----
-
-# 明天（12/15 周二）
-
-运算符（算术/比较/逻辑/赋值）与类型转换 → 产出：温度转换（C→F）、BMI 计算器
-
-你今天搞懂整数除法，明天的 BMI 计算器才不会踩同一个坑——**BMI 天生就是小数**。
+BMI 这题只要你有一个地方写成 `int`，所有人都会变成"正常"或"偏胖"这种整数区间——这类 bug 在真实项目里叫"精度丢失"，线上排查极贵。
