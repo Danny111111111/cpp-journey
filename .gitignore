@@ -1,6 +1,8 @@
 # 编译产物（不提交二进制）
-hello/first
-hello/main
+# 用模式而不是逐个文件名：hello/ 下只保留源码和文档
+hello/*
+!hello/*.cpp
+!hello/*.txt
 *.o
 *.out
 
