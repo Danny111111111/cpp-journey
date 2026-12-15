@@ -92,4 +92,8 @@
   - `*` 和 `/` **同级，左结合**，所以 `37*9/5` = `(37*9)/5` = 66。
   - **括号会改变结果，不是装饰**。
   - `setprecision` 对 `int` 不生效。
+- Git 事故（两次）：
+  - 我用 `git add -A` 把 `hello/bmi`、`hello/temperature` 两个新二进制提交了 → `git reset --soft HEAD~1` + 改 `.gitignore` 为模式匹配 + `--force-with-lease` 重推修复。
+  - `hello/avg` 早在 12/14 就被误提交（当时 `.gitignore` 还没覆盖它）→ `git rm --cached hello/avg` 移出跟踪。
+  - **教训**：`.gitignore` 只对未跟踪文件生效；已跟踪的必须 `git rm --cached`；改 `.gitignore` 不会自动移除已跟踪文件。
 - 明天：12.16 周三 —— if/else、switch、布尔逻辑；产出闰年判断、成绩等级、BMI 分类（今天挪过去的）。
