@@ -13,5 +13,12 @@ int main()
 
     std::cout << "BMI = " << std::fixed << std::setprecision(2) << bmi << std::endl;
 
+    if (bmi < 18.5) {
+        std::cout << "偏瘦" << std::endl;
+    } else if (bmi < 24) {
+        std::cout << "正常" << std::endl;
+    } else {
+        std::cout << "偏胖" << std::endl;
+    }
     return 0;
 }

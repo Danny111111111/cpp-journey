@@ -14,7 +14,7 @@
 | 准备 | 12.13 周日 | learncpp 1.1–1.3、排每天 2h 时间块 | [x] | 12.14 补做；时间表已定，笔记待补「没搞懂的」 |
 | 1 | 12.14 周一 | 变量与基本类型、cout/cin、命名规范 | [x] | avg.cpp 可运行，踩通整数除法坑 |
 | 1 | 12.15 周二 | 运算符、类型转换 | [x] | temperature.cpp、bmi.cpp 均通过 |
-| 1 | 12.16 周三 | if/else、switch、布尔逻辑 | [ ] | 闰年判断、成绩等级 |
+| 1 | 12.16 周三 | if/else、switch、布尔逻辑 | [x] | leap / grade / grade_switch / BMI 分类，全部通过 |
 | 1 | 12.17 周四 | for/while/do-while、break/continue | [ ] | 乘法表、1–100 求和、猜数字 v1 |
 | 1 | 12.18 周五 | 函数：参数、返回值、默认参数 | [ ] | max3、isPrime、printMenu |
 | 1 | 12.19 周六 | **项目 1**：猜数字完整版（随机数、次数限制、输入校验） | [ ] | guess-number 仓库 + README |
@@ -97,3 +97,18 @@
   - `hello/avg` 早在 12/14 就被误提交（当时 `.gitignore` 还没覆盖它）→ `git rm --cached hello/avg` 移出跟踪。
   - **教训**：`.gitignore` 只对未跟踪文件生效；已跟踪的必须 `git rm --cached`；改 `.gitignore` 不会自动移除已跟踪文件。
 - 明天：12.16 周三 —— if/else、switch、布尔逻辑；产出闰年判断、成绩等级、BMI 分类（今天挪过去的）。
+
+### 12.16 周三（条件分支）
+
+- 做了什么：读 4.9 / 4.10 / 6.8 / 8.2 / 8.5；写 `leap.cpp`（闰年）、`grade.cpp`（if 链）、`grade_switch.cpp`（switch + 穿透）；给 `bmi.cpp` 加分类。
+- 犯的错 / 改对的：
+  - `grade_switch.cpp` 空文件 → `Undefined symbols "_main"`。第一天同样的报错，原因不同（这次是没写代码）。
+  - BMI 用 `bmi <= 23.9` 造成 23.9~24 之间一条缝 → 改成 `bmi < 24`。
+  - BMI 边界已改。
+- 学到的：
+  - `else if` 是漏斗：进了 else if 说明前面的条件全为假，只写"下限"就够了。
+  - 5 个并列 `if` 输入 95 会打印 **ABCD**。
+  - `switch` 只能比整数/字符；`case` 穿透和 `break`。
+  - 逻辑运算符优先级：`!` > `&&` > `||`。
+  - 边界要用连续覆盖的写法，别照抄题目里的近似值。
+- 明天：12.17 周四 —— for/while/do-while、break/continue；产出乘法表、1–100 求和、猜数字 v1。
