@@ -15,7 +15,7 @@
 | 1 | 12.14 周一 | 变量与基本类型、cout/cin、命名规范 | [x] | avg.cpp 可运行，踩通整数除法坑 |
 | 1 | 12.15 周二 | 运算符、类型转换 | [x] | temperature.cpp、bmi.cpp 均通过 |
 | 1 | 12.16 周三 | if/else、switch、布尔逻辑 | [x] | leap / grade / grade_switch / BMI 分类，全部通过 |
-| 1 | 12.17 周四 | for/while/do-while、break/continue | [ ] | 乘法表、1–100 求和、猜数字 v1 |
+| 1 | 12.17 周四 | for/while/do-while、break/continue | [x] | multiply / sum100（5050）/ guess_v1（3 次猜对） |
 | 1 | 12.18 周五 | 函数：参数、返回值、默认参数 | [ ] | max3、isPrime、printMenu |
 | 1 | 12.19 周六 | **项目 1**：猜数字完整版（随机数、次数限制、输入校验） | [ ] | guess-number 仓库 + README |
 | 1 | 12.20 周日 | 复习本周、LeetCode 1/9/13、写笔记 | [ ] | 3 题 + 笔记 |
@@ -112,3 +112,14 @@
   - 逻辑运算符优先级：`!` > `&&` > `||`。
   - 边界要用连续覆盖的写法，别照抄题目里的近似值。
 - 明天：12.17 周四 —— for/while/do-while、break/continue；产出乘法表、1–100 求和、猜数字 v1。
+
+### 12.17 周四（循环）
+
+- 做了什么：读 8.8–8.11；写 `multiply.cpp`（嵌套 for 9×9）、`sum100.cpp`（while 累加得 5050）、`guess_v1.cpp`（while + if/else，固定答案 42）；整理 day5 笔记。
+- 学到的：
+  - `for` 的初始化每次进入循环都会重置；把 `j=1` 提到外层会导致内层只跑一次。
+  - `while (guess != secret)` 把"何时结束"写在循环头，比 `while(true)+break` 清晰。
+  - 无限循环的典型表现：程序不退出，屏幕可能**什么都不显示**（打印在循环外）。
+  - 排查手段：循环体内加临时打印、检查条件变量是否被修改。
+  - 累加器初值必须为 0；漏 100 会得 4950。
+- 明天：12.18 周五 —— 函数（参数、返回值、默认参数）；产出 max3、isPrime、printMenu。
