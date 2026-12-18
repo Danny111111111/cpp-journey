@@ -16,7 +16,7 @@
 | 1 | 12.15 周二 | 运算符、类型转换 | [x] | temperature.cpp、bmi.cpp 均通过 |
 | 1 | 12.16 周三 | if/else、switch、布尔逻辑 | [x] | leap / grade / grade_switch / BMI 分类，全部通过 |
 | 1 | 12.17 周四 | for/while/do-while、break/continue | [x] | multiply / sum100（5050）/ guess_v1（3 次猜对） |
-| 1 | 12.18 周五 | 函数：参数、返回值、默认参数 | [ ] | max3、isPrime、printMenu |
+| 1 | 12.18 周五 | 函数：参数、返回值、默认参数 | [x] | max3 / isPrime（7 用例）/ printMenu |
 | 1 | 12.19 周六 | **项目 1**：猜数字完整版（随机数、次数限制、输入校验） | [ ] | guess-number 仓库 + README |
 | 1 | 12.20 周日 | 复习本周、LeetCode 1/9/13、写笔记 | [ ] | 3 题 + 笔记 |
 
@@ -123,3 +123,15 @@
   - 排查手段：循环体内加临时打印、检查条件变量是否被修改。
   - 累加器初值必须为 0；漏 100 会得 4950。
 - 明天：12.18 周五 —— 函数（参数、返回值、默认参数）；产出 max3、isPrime、printMenu。
+
+### 12.18 周五（函数）
+
+- 做了什么：读 2.1 / 2.2 / 2.4 / 2.5 / 2.7；写 `max3.cpp`、`isPrime.cpp`（7 个用例）、`printMenu.cpp`（void 函数）；整理 day6 笔记。
+- 学到的：
+  - 函数三件套：定义、声明、调用；实参（调用时给）vs 形参（定义里的名字）。
+  - 函数内变量是局部的，出了函数就没了。
+  - 函数定义若在 main 之后会报 `use of undeclared identifier` → **编译期**错误；链接期是 `Undefined symbols`。
+  - `void` 函数没有返回值，不要硬塞 return 0。
+  - `bool` 输出加 `std::boolalpha` 才显示 true/false。
+  - `i * i <= n` 试除到 √n 是最早的优化。
+- 明天：12.19 周六 —— **项目 1：猜数字完整版**（4 h）：随机答案、次数限制、输入校验。
