@@ -1,6 +1,6 @@
-# 今天要做的事 · 12/17 周四（第 1 周 · 第 4 天）
+# 今天要做的事 · 12/18 周五（第 1 周 · 第 5 天）
 
-**主题**：循环 —— `for` / `while` / `do-while`、`break` / `continue`
+**主题**：函数 —— 定义、参数、返回值、声明、默认参数
 **时间**：14:00–16:30
 **状态**：☐ 未完成
 
@@ -8,17 +8,17 @@
 
 ## 一句话
 
-前四天写的程序都**只能执行一次**。今天学的循环，让同一段代码能**重复执行**，直到满足某个条件。
+到目前为止所有代码都塞在 `main` 里。函数让你**把一段逻辑命名、封起来、反复调用**。
 
-> `if` 让程序能「选择」，`循环` 让程序能「重复」。两者合起来，你就能写周六那个猜数字游戏了。
+> 这是本周最后一块基础拼图。周六的猜数字项目，要靠函数才能拆成干净的结构。
 
 ---
 
 ## Step 0 · 复习（10 分钟）
 
-1. `else if` 是漏斗——为什么不用写上限？
-2. `switch` 的 `break` 漏了会怎样？
-3. `A && B` 里 A 为假时，B 还会算吗？
+1. `for` 的初始化写在内层括号里，和外层有什么区别？
+2. 无限循环最常见的两个原因？
+3. `break` 和 `continue` 的区别？
 
 ---
 
@@ -26,80 +26,114 @@
 
 | 节 | 标题 | 链接 |
 |---|---|---|
-| 8.8 | Introduction to loops and while statements | https://www.learncpp.com/cpp-tutorial/introduction-to-loops-and-while-statements/ |
-| 8.9 | Do while statements | https://www.learncpp.com/cpp-tutorial/do-while-statements/ |
-| 8.10 | For statements | https://www.learncpp.com/cpp-tutorial/for-statements/ |
-| 8.11 | Break and continue | https://www.learncpp.com/cpp-tutorial/break-and-continue/ |
+| 2.1 | Introduction to functions | https://www.learncpp.com/cpp-tutorial/introduction-to-functions/ |
+| 2.2 | Function return values | https://www.learncpp.com/cpp-tutorial/function-return-values/ |
+| 2.4 | Introduction to function parameters and arguments | https://www.learncpp.com/cpp-tutorial/function-parameters-and-arguments/ |
+| 2.5 | Introduction to local scope | https://www.learncpp.com/cpp-tutorial/introduction-to-local-scope/ |
+| 2.7 | Forward declarations and definitions | https://www.learncpp.com/cpp-tutorial/forward-declarations/ |
+| 11.5 | Default arguments | https://www.learncpp.com/cpp-tutorial/default-arguments/ |
 
-**重点记三件事**：
-
-1. **三种循环的差别**
-   - `while`：先判断，可能一次都不执行
-   - `do...while`：先执行一次，再判断 —— 至少执行一次
-   - `for`：初始化 / 条件 / 递增 三件套，适合"数次数"
-2. **`break` 跳出整个循环，`continue` 只跳过本次迭代**
-3. **忘写 `++i` 就是无限循环** —— 这是你明天最可能犯的错
+**重点**：
+1. 函数三件套：**定义**、**声明**、**调用**
+2. **参数（parameter）** 是函数定义里的变量，**实参（argument）** 是调用时传进去的值
+3. 函数内的变量是**局部**的，出了函数就没了
 
 ---
 
-## Step 2 · 乘法表 `multiply.cpp`（25 分钟）
+## Step 2 · `max3`（25 分钟）
 
-生成 9×9 乘法表：
+写一个函数 `int max3(int a, int b, int c)`，返回三个数里最大的。
+
+**不要用 `std::max`**，用你已经会的 `if` 自己比较。
+
+```cpp
+int max3(int a, int b, int c)
+{
+    int m = a;
+    if (b > m) m = b;
+    if (c > m) m = c;
+    return m;
+}
+```
+
+**调用**：
+
+```cpp
+int main()
+{
+    std::cout << max3(3, 7, 5) << std::endl;      // 7
+    std::cout << max3(-1, -2, -3) << std::endl;   // -1
+    return 0;
+}
+```
+
+**验收**：至少测三种输入（含负数）。
+
+---
+
+## Step 3 · `isPrime`（30 分钟）
+
+写 `bool isPrime(int n)` 判断是不是质数。
+
+质数：大于 1、除了 1 和本身没有其他因数的数。
+
+**核心思路**：试除。从 2 开始到 √n，如果能整除就不是质数。
+
+```cpp
+bool isPrime(int n)
+{
+    if (n < 2) return false;      // 0、1 不是质数
+    for (int i = 2; i * i <= n; ++i) {
+        if (n % i == 0) return false;   // 找到因数 → 不是质数
+    }
+    return true;
+}
+```
+
+**要理解 `i * i <= n`**：只要试到 √n 就够了，之后一定会有对称的因数。这是**效率**的第一次体验。
+
+**验收**：
+
+| 输入 | 期望 |
+|---|---|
+| 2 | true |
+| 3 | true |
+| 4 | false |
+| 9 | false |
+| 17 | true |
+| 1 | false |
+
+---
+
+## Step 4 · `printMenu`（20 分钟）
+
+`void printMenu()` 不返回值。打印一个菜单：
 
 ```
-1x1=1  1x2=2  ...  1x9=9
-2x1=2  ...         2x9=18
-...
-9x1=9  ...         9x9=81
+=== 猜数字游戏 ===
+1. 开始游戏
+2. 查看规则
+3. 退出
 ```
 
-用**嵌套循环**：外层 i 控制行（1–9），内层 j 控制列（1–9）。
-
-**要理解的一点**：内层循环每次都由 `j = 1` 重新开始，因为 `j` 的定义在 `for` 的括号里——**作用域只在内层**。
-
----
-
-## Step 3 · 1–100 求和 `sum100.cpp`（20 分钟）
-
-用 `while` 循环算出 1+2+3+...+100。
-
-**结果应该是 5050。** 如果得到 4950 或 5151，说明边界写错了。
-
-**两个必须注意的点**：
-- `sum` 初始值必须是 **0**（累加器的起点）
-- 循环条件是 `i <= 100` 而不是 `i < 100`（少加一个 100）
-
----
-
-## Step 4 · 猜数字 v1 `guess_v1.cpp`（40 分钟）
-
-**固定答案**（还不能随机），比如 `int secret = 42;`。
-
-流程：
-1. 循环：提示输入猜测
-2. 如果猜小了 → 打印"小了"
-3. 如果猜大了 → 打印"大了"
-4. 如果猜对 → 打印"猜对了"，**结束循环**
-5. 每次猜完计数，最后打印用了几次
-
-**关键**：循环条件是 `while (guess != secret)`，猜对自动退出。**别写 `while (true)` + break**，两种都能工作，但前一种更清晰。
-
-> 这就是周六完整版猜数字的骨架。周六会加：随机答案、次数限制、输入校验。
+**理解 `void`**：这种函数只"做一件事"，不"返回一个结果"。
 
 ---
 
 ## Step 5 · 笔记 + 提交（15 分钟）
 
-`notes/2026-12-17-day5-loops.md`：
+`notes/2026-12-18-day6-functions.md`：
 
-- 三种循环对比表（什么时候用哪个）
-- `break` vs `continue` 的区别
-- 你踩的坑
-- 开放问题
+- 函数三件套
+- 参数 vs 实参
+- `void` 函数
+- 为什么要用函数（三个理由）
+- 你今天踩的坑
 
-```bash
-git add .
-git status
-git commit -m "feat: 乘法表、1-100 求和、猜数字 v1；docs: day5 循环笔记"
-git push
-```
+---
+
+## Step 6 · 明天预告
+
+**12/19 周六：项目 1 —— 猜数字完整版**（4 小时）
+
+要给 v1 加：随机答案、次数限制、输入校验。**你今天学的函数会在那里用上**（比如 input 校验可以封成一个函数）。
