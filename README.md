@@ -34,7 +34,13 @@ C++ 从零到游戏客户端开发的练习仓库。记录从「不会写 C++」
 - [x] Hello World 与编译链路
 - [ ] 终端基础与 build.sh
 - [ ] Git 工作流
-- [ ] guess-number（猜数字）
+- [x] guess-number（猜数字）
 - [ ] address-book（通讯录）
 - [ ] breakout（打砖块 raylib）
 - [ ] plane-war（飞机大战 raylib）
+
+## 项目
+
+| 项目 | 链接 | 说明 |
+|---|---|---|
+| guess-number | https://github.com/Danny111111111/guess-number | 命令行猜数字（C++17） |

@@ -17,7 +17,7 @@
 | 1 | 12.16 周三 | if/else、switch、布尔逻辑 | [x] | leap / grade / grade_switch / BMI 分类，全部通过 |
 | 1 | 12.17 周四 | for/while/do-while、break/continue | [x] | multiply / sum100（5050）/ guess_v1（3 次猜对） |
 | 1 | 12.18 周五 | 函数：参数、返回值、默认参数 | [x] | max3 / isPrime（7 用例）/ printMenu |
-| 1 | 12.19 周六 | **项目 1**：猜数字完整版（随机数、次数限制、输入校验） | [ ] | guess-number 仓库 + README |
+| 1 | 12.19 周六 | **项目 1**：猜数字完整版（随机数、次数限制、输入校验） | [x] | guess-number 仓库已推送（Public），含 README |
 | 1 | 12.20 周日 | 复习本周、LeetCode 1/9/13、写笔记 | [ ] | 3 题 + 笔记 |
 
 ## 时间安排
@@ -135,3 +135,19 @@
   - `bool` 输出加 `std::boolalpha` 才显示 true/false。
   - `i * i <= n` 试除到 √n 是最早的优化。
 - 明天：12.19 周六 —— **项目 1：猜数字完整版**（4 h）：随机答案、次数限制、输入校验。
+
+### 12.19 周六（项目 1：guess-number）
+
+- 做了什么：新建独立仓库 `~/Desktop/guess-number`；在 v1 基础上加随机答案（srand/rand）、7 次机会限制、输入校验（cin.fail + clear + ignore）、菜单与重开；重构为 `readInt` / `printMenu` / `playRound` / `main`；写 README；推送到 GitHub。
+- 踩坑：
+  - 调试打印 `答案是 secret` 放在 while 循环之后 → 要等猜对才打印，等于没用。挪到 secret 生成之后。
+  - 连跑 3 次答案相同 → `time(nullptr)` 只有秒级精度，同一秒种子相同（不是 bug）。
+  - `readInt` 定义了但没调用 → 输入 `abc` 后 cin 失败，7 轮瞬间空转。改用 `guess = readInt(...)`。
+  - `int tries` 重复声明导致 unused 警告。
+  - 提交前忘删调试行 → 用 `git commit --amend --no-edit` 修改提交。
+- 学到的：
+  - 调试打印的位置和内容一样重要。
+  - cin 失败后必须 clear + ignore，否则循环空转。
+  - main 只做调度，详细逻辑放函数。
+- 成果：GitHub 仓库 Danny111111111/guess-number（Public，4 个文本文件，无二进制）。
+- 明天：12.20 周日 —— 复习本周 + LeetCode 1/9/13 + 笔记。
